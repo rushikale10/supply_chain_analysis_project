@@ -1,0 +1,162 @@
+#1.top 5 products by revenue:
+
+select sku,sum(revenue_generated) as revenue
+from scm
+group by sku
+order by revenue desc
+limit 5;
+
+
+#2.total revenue per product type.
+
+select product_type,sum(revenue_generated)as revenue
+from scm
+group by product_type
+order by revenue desc;
+
+
+# 3.average price per product type.
+
+select product_type,avg(price) as avg_product_type_price 
+from scm 
+group by product_type
+order by avg_product_type_price desc;
+
+
+#  4.products with revenue>9000. 
+
+select sku 
+from scm 
+where revenue_generated>9000;
+
+
+
+# 5.products wih lowest stock levels. 
+
+select sku,stock_levels
+from scm 
+order by stock_levels 
+limit 10;
+
+
+# 6. average lead time by supplier. 
+
+select supplier_name,avg(lead_time)
+from scm 
+group by supplier_name;
+
+
+# 7.suppiers with lead time >25 days.
+
+select distinct supplier_name,lead_time 
+from scm 
+where lead_time>25;
+
+
+
+# 8.average mfg lead time by location. 
+
+select location,avg(manufacturing_lead_time) avg_mfg_time 
+from scm
+group by location ;
+
+
+# 9.total shipping cost per carrier. 
+
+select shipping_carriers,sum(shipping_costs) as total_shipping_cost 
+from scm 
+group by shipping_carriers;
+
+
+# 10.most used transportation mode. 
+
+select transportation_modes,count(*) as most_used_transportation_mode
+from scm 
+group by transportation_modes
+limit 1;
+
+
+# 11.routes with highest total costs. 
+
+select routes,sum(costs) as total_cost 
+from scm 
+group by routes
+order by total_cost desc;
+
+
+
+# 12.average shipping time by carrier.
+
+select shipping_carriers,avg(shipping_times) as avg_shipping_time
+from scm 
+group by shipping_carriers;
+
+
+# 13.top 5 suppliers by total revenue.  
+
+select supplier_name,sum(revenue_generated) as total_revenue 
+from scm 
+group by supplier_name
+order by total_revenue desc 
+limit 5;
+
+
+# 14.average defect rate per supplier. 
+
+select supplier_name,avg(defect_rates) as avg_defect_rate 
+from scm 
+group by supplier_name
+order by avg_defect_rate desc ;
+
+
+# 15.suppliers with "fail" inspection results.
+
+select distinct supplier_name 
+from scm 
+where inspection_results="fail";
+
+
+
+# 16. total manufacturing cost per location.
+
+select location,sum(manufacturing_costs) as total_manufacturing_cost 
+from scm 
+group by location
+order by total_manufacturing_cost desc ;
+
+
+
+#17. revenue vs manufacturing cost by product.  
+
+select sku, sum(revenue_generated) as total_revenue,
+			sum(manufacturing_costs) as total_mfg_cost,
+			sum(revenue_generated)-sum(manufacturing_costs) as profit
+from scm 
+group by sku
+order by profit desc;
+
+
+
+# 18.product with high sales but low stock(<10 units). 
+
+select sku,number_of_products_sold,stock_levels 
+from scm 
+where stock_levels<10
+order by number_of_products_sold desc;
+
+
+
+# 19. average shpping cost per transportation mode. 
+
+select transportation_modes,avg(shipping_costs) 
+from scm 
+group by transportation_modes;
+
+
+
+# 20. supplier perfornace:revenue per day of lead time. 
+
+select supplier_name,sum(revenue_generated)/(avg(lead_time)) as revenue_per_day 
+from scm 
+group by supplier_name
+order by revenue_per_day desc;
